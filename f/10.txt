@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>Painted reel</title>
+<style>html,body{margin:0;height:100%;background:#111}canvas{display:block;height:100vh}</style>
+<canvas id=c width=1080 height=1920></canvas>
+<script src="build/timeline.js"></script>
+<script src="build/bundle.js"></script>

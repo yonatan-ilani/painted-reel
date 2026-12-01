@@ -1,0 +1,19 @@
+{
+  "voices": { "S": "bIHbv24MWmeRgasZH58o", "A": "37i69iUK8H0KcGuz48hE" },
+  "turn": 8,
+  "tail": 2.6,
+  "lines": [
+    ["S", "He bought a house. And I'm happy for him. Obviously.", 0.5],
+    ["A", "You've said obviously three times today.", 0.5],
+    ["S", "Fine. It burns a little.", 0.6],
+    ["A", "It takes nothing from him. It only burns you.", 0.5],
+    ["S", "So what do I do with it?", 0.5],
+    ["A", "In Tibet they teach a strange trick. When envy shows up, you say: how wonderful for him. May it last.", 0.6],
+    ["S", "That sounds fake.", 0.4],
+    ["A", "It will be. Say it anyway.", 0.4],
+    ["S", "How wonderful for him.", 1.3],
+    ["A", "And?", 0.8],
+    ["S", "Annoyingly... that's lighter.", 0.9],
+    ["A", "His joy didn't shrink. You just stopped standing outside it.", 0.6]
+  ]
+}

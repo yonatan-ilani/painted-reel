@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painted Reel Skill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an intro with the example video beside it, then a single reading column of sections. Dark by design, to match the painted room. */
+:root{--bg:#17100e;--surface:#231813;--raised:#2d2019;--fg:#f4ead9;--muted:#bba994;--line:#3d2b22;--accent:#f6d44a;--warm:#ee8a6a;color-scheme:dark;
+  --display:"Nunito","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.top{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.lede{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(30px,5vw,44px)/1.08 var(--display);margin:0;text-wrap:balance}
+h2{font:800 22px/1.2 var(--display);margin:0 0 12px;text-wrap:balance}
+p{margin:0;max-width:65ch}
+.muted{color:var(--muted)}
+video{flex:0 1 270px;width:270px;max-width:100%;aspect-ratio:9/16;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+video:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:400 13px/1.6 var(--mono);color:var(--fg)}
+code{font:400 13px var(--mono);background:var(--raised);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+.c{color:var(--muted)}
+section{display:flex;flex-direction:column;min-width:0}
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.steps li::before{content:counter(s);font:800 18px var(--display);color:var(--accent);line-height:1.5}
+ol.steps strong,.rules strong{font-weight:600}
+ol.steps span{color:var(--muted)}
+.rules{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.rules li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.rules span{display:block;color:var(--muted);margin-top:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:first-child{white-space:nowrap}
+.limits{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.limits li::marker{color:var(--warm)}
+details.file{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+details.file+details.file{margin-top:8px}
+details.file summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;list-style-position:inside}
+details.file summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.file summary code{background:none;padding:0;font-weight:500;color:var(--fg)}
+details.file summary span{color:var(--muted);font-size:13px;flex:1 1 200px;min-width:0}
+details.file pre{border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px;max-height:520px;overflow:auto;white-space:pre}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button{font:600 14px var(--body);border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--accent);padding:8px 16px;cursor:pointer}
+button.primary{background:var(--accent);color:#2a2008}
+button.small{padding:4px 12px;font-size:13px;border-width:1.5px}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#status{color:var(--muted);font-size:13px}
+ol.plain{margin:0 0 14px;padding-left:22px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div class="lede">
+      <div class="eyebrow">Claude Code skill · painted-reel</div>
+      <h1>A skill that makes painted-3D reels</h1>
+      <p>It turns a short script into a vertical video where simple 3D models are covered in thick brush strokes, with two voices, a hook on the first frame, captions and music. Everything renders on your own Mac; the only outside service is ElevenLabs for the voices.</p>
+      <p class="muted">The video here is the skill's built-in example, "How wonderful for him". A fresh project made from the skill rebuilt it in about a minute.</p>
+      <pre><code><span class="c"># in Claude Code, just ask:</span>
+make a painted reel about impatience, 45 seconds
+
+<span class="c"># or run it by hand:</span>
+sh ~/.claude/skills/painted-reel/scripts/new_reel.sh my-reel
+cd my-reel &amp;&amp; sh build.sh</code></pre>
+    </div>
+    <video id="example" controls playsinline preload="metadata" poster="poster.jpg" src="example.mp4" aria-label="The skill's 40-second example reel: a man talks with an apple about envying a friend's new house"></video>
+  </div>
+
+  <section>
+    <h2>What Claude does when the skill runs</h2>
+    <ol class="steps">
+      <li><div><strong>Writes the hook first</strong> <span>and shows it to you with the script, before building anything.</span></div></li>
+      <li><div><strong>Writes the script</strong> <span>as a list of lines per speaker, 30 to 90 seconds, crediting any source and saying what it could not verify.</span></div></li>
+      <li><div><strong>Generates the voices.</strong> <span>Only changed lines are sent to ElevenLabs. Every cut, caption and mouth movement is then timed from the audio.</span></div></li>
+      <li><div><strong>Builds the scene</strong> <span>from painted parts, a few camera setups, and one camera per line so the picture cuts when the speaker changes.</span></div></li>
+      <li><div><strong>Checks still frames</strong> <span>for each kind of shot, including the very first frame, and fixes what looks wrong.</span></div></li>
+      <li><div><strong>Renders and mixes</strong> <span>the video, a contact sheet, and a copy under 15 MB for sharing.</span></div></li>
+      <li><div><strong>Reports honestly:</strong> <span>it has seen stills, not motion or sound, and it lists what looks weak.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Rules it follows</h2>
+    <ul class="rules">
+      <li><strong>The hook is on frame one.</strong><span>A few large words naming the viewer's situation, a voice within half a second, no fade-in or title card.</span></li>
+      <li><strong>Captions stay plain.</strong><span>Large, one style per voice, and at most three to five decorated words in a whole video.</span></li>
+      <li><strong>Original characters only.</strong><span>It borrows a reference's technique and mood, never its characters or premise.</span></li>
+      <li><strong>Physics makes sense.</strong><span>Things rest on surfaces; nothing floats or hops without a reason.</span></li>
+      <li><strong>Clear of Instagram's interface.</strong><span>Important action stays in the middle band of the frame.</span></li>
+      <li><strong>Nothing leaves without a yes.</strong><span>Publishing, uploading and posting need your go-ahead each time.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What is in the skill</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>File</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>SKILL.md</code></td><td>The workflow and rules Claude reads when the skill triggers.</td></tr>
+        <tr><td><code>REFERENCE.md</code></td><td>The kit's API, stroke settings that worked for each surface, rendering notes and the look's limits.</td></tr>
+        <tr><td><code>scripts/new_reel.sh</code></td><td>Starts a project from the template and installs what it needs.</td></tr>
+        <tr><td><code>template/script.json</code></td><td>Speakers, voice IDs, lines and pauses. The only file you need to touch for the words.</td></tr>
+        <tr><td><code>template/scene.js</code></td><td>The set, the characters, the cameras and the acting. The example scene, ready to replace.</td></tr>
+        <tr><td><code>template/kit.js</code></td><td>The paint engine: brush strokes on surfaces, shot cutting, the hook and the captions.</td></tr>
+        <tr><td><code>template/voices.py</code></td><td>Voices, line timing, caption timing and per-frame loudness for the mouths.</td></tr>
+        <tr><td><code>template/render.mjs</code></td><td>Draws every frame in a headless browser on the graphics chip.</td></tr>
+        <tr><td><code>template/audio.py</code></td><td>A synthesized music bed that turns from cold to warm at the script's turning line.</td></tr>
+        <tr><td><code>template/build.sh</code></td><td>One command that runs all of the above and mixes the result.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Get the whole skill</h2>
+    <ol class="plain">
+      <li>You need Claude Code, Node, ffmpeg and Python 3, on a Mac with an Apple graphics chip. On other machines it works but renders slowly; see <code>REFERENCE.md</code>, "Rendering".</li>
+      <li>Press <strong>Copy installer</strong>, paste it into a terminal and run it. It only writes the files shown below into <code>~/.claude/skills/painted-reel/</code>. Read it first if you like: it is every file on this page wrapped in one script.</li>
+      <li>Start a new Claude Code session and ask for a painted reel. Put your own ElevenLabs key in the project's <code>.env</code> file when it asks for voices.</li>
+    </ol>
+    <div class="bar"><button type="button" class="primary" id="copy-all">Copy installer</button><span id="status" aria-live="polite">Loading the files…</span></div>
+    <div id="files"></div>
+  </section>
+
+  <section>
+    <h2>What this look cannot do well</h2>
+    <ul class="limits">
+      <li>Heads are built from spheres, so characters look like mannequins beside sculpted models.</li>
+      <li>Acting is limited to poses, head turns, blinks, brows, and mouths that follow loudness. It is not lip-sync.</li>
+      <li>Hands are lumps, so they stay resting or out of frame.</li>
+      <li>The paint texture makes large files: the 40-second example is about 74 MB before compression.</li>
+      <li>Rendering needs a graphics chip. Without one it is roughly sixty times slower.</li>
+    </ul>
+  </section>
+</div>
+<script>
+// The skill's real files are published next to this page as plain text and shown here in full.
+const FILES=[['SKILL.md','The workflow and rules Claude reads when the skill triggers'],['REFERENCE.md','The kit API, stroke settings per surface, rendering notes, limits'],['scripts/new_reel.sh','Starts a project from the template'],
+  ['template/script.json','Speakers, voice IDs, lines and pauses'],['template/scene.js','The example scene: set, characters, cameras, acting'],['template/kit.js','The paint engine, shot cutting, hook and captions'],
+  ['template/voices.py','Voices, timing, captions and mouth loudness'],['template/render.mjs','Draws every frame in a headless browser'],['template/audio.py','Synthesized music bed'],['template/build.sh','One command for the whole build'],
+  ['template/index.html','The page the renderer loads'],['template/package.json','Pinned library versions'],['template/.gitignore','Keeps builds and keys out of git']];
+const box=document.getElementById('files'),statusEl=document.getElementById('status'),texts=[];
+async function copy(text,btn,label){try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Copy failed: select the text instead'}setTimeout(()=>btn.textContent=label,1800)}
+Promise.all(FILES.map((f,i)=>fetch('f/'+i+'.txt').then(r=>{if(!r.ok)throw new Error(f[0]);return r.text()}))).then(all=>{
+  all.forEach((text,i)=>{texts[i]=text;const[path,what]=FILES[i],d=document.createElement('details');d.className='file';d.id='file-'+i;if(i===0)d.open=true;
+    const sum=document.createElement('summary'),c=document.createElement('code'),sp=document.createElement('span'),b=document.createElement('button');
+    c.textContent=path;sp.textContent=what+' · '+text.split('\n').length+' lines';b.type='button';b.className='small';b.id='copy-'+i;b.textContent='Copy';
+    b.addEventListener('click',e=>{e.preventDefault();copy(text,b,'Copy')});sum.append(c,sp,b);
+    const pre=document.createElement('pre'),code=document.createElement('code');code.textContent=text;pre.tabIndex=0;pre.append(code);d.append(sum,pre);box.append(d)});
+  statusEl.textContent=FILES.length+' files, '+Math.round(all.reduce((a,t)=>a+t.length,0)/1024)+' KB in total.';
+}).catch(e=>{statusEl.textContent='Could not load '+e.message+'. Reload the page to try again.'});
+document.getElementById('copy-all').addEventListener('click',e=>{if(texts.length<FILES.length)return;const EOF='__PAINTED_REEL_EOF__';
+  let s='#!/bin/sh\n# Installs the painted-reel skill for Claude Code into ~/.claude/skills/painted-reel\nset -e\nD="$HOME/.claude/skills/painted-reel"\nmkdir -p "$D/scripts" "$D/template"\n';
+  FILES.forEach(([path],i)=>{s+="cat > \"$D/"+path+"\" <<'"+EOF+"'\n"+texts[i]+(texts[i].endsWith('\n')?'':'\n')+EOF+'\n'});
+  s+='chmod +x "$D/scripts/new_reel.sh" "$D/template/build.sh"\necho "installed painted-reel in $D"\n';copy(s,e.currentTarget,'Copy installer')});
+</script>

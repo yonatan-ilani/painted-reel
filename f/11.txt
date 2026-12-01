@@ -1,0 +1,6 @@
+{
+  "name": "painted-reel",
+  "private": true,
+  "type": "module",
+  "dependencies": { "esbuild": "0.28.2", "playwright": "1.65.1", "three": "0.187.0" }
+}
